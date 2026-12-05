@@ -24,7 +24,7 @@
 :root[data-mode=light]{--ink:#14201D;--ink2:rgba(20,32,29,.66);--ink3:rgba(20,32,29,.45);--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.75);--line:rgba(20,32,29,.1);--acc:#2F7A69;--acc2:#9A6B1F;--danger:#C8402F;--base:#E6ECE9;--scrim:rgba(255,255,255,.2);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{overflow-y:scroll;scrollbar-gutter:stable}
-html,body{margin:0;min-height:100%;background:var(--base);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html,body{margin:0;height:100%;background:var(--base);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 :root[data-font=lg] body{font-size:18px}
 button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
@@ -41,7 +41,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{background:none;b
 .bg .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .bg svg.gear{position:absolute;right:-120px;top:-110px;width:420px;height:420px;opacity:.16;animation:spin 240s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
-.app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100%;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 110px)}
+.app{position:relative;z-index:1;max-width:520px;margin:0 auto;min-height:100vh;min-height:100lvh;padding:calc(env(safe-area-inset-top) + 18px) 18px calc(env(safe-area-inset-bottom) + 110px)}
 .glass{background:var(--glass);backdrop-filter:blur(26px) saturate(1.5);-webkit-backdrop-filter:blur(26px) saturate(1.5);border:1px solid var(--line);border-radius:22px}
 .tabbar{position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 14px);display:flex;gap:4px;padding:6px;border-radius:26px;width:min(380px,calc(100% - 36px))}
 .tabbar a{cursor:pointer;flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 0 6px;border-radius:20px;color:var(--ink3);font-size:11px;text-decoration:none;transition:background .2s,color .2s}
