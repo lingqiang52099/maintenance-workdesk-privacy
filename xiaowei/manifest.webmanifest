@@ -1,0 +1,16 @@
+{
+  "name": "小维快修",
+  "short_name": "小维快修",
+  "description": "维修人员的随身设备笔记：设备档案、故障复盘、拆装流程、电工笔记、待办闹钟",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0E1716",
+  "theme_color": "#0E1716",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
