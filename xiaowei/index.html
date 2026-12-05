@@ -23,7 +23,7 @@
 :root{--ink:#F2F5F3;--ink2:rgba(242,245,243,.66);--ink3:rgba(242,245,243,.42);--glass:rgba(255,255,255,.075);--glass2:rgba(255,255,255,.13);--line:rgba(255,255,255,.12);--acc:#7CC6B4;--acc2:#E2BE7E;--danger:#FF7A6B;--base:#0E1716;--scrim:rgba(8,14,13,.35);color-scheme:dark}
 :root[data-mode=light]{--ink:#14201D;--ink2:rgba(20,32,29,.66);--ink3:rgba(20,32,29,.45);--glass:rgba(255,255,255,.52);--glass2:rgba(255,255,255,.75);--line:rgba(20,32,29,.1);--acc:#2F7A69;--acc2:#9A6B1F;--danger:#C8402F;--base:#E6ECE9;--scrim:rgba(255,255,255,.2);color-scheme:light}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--base);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html,body{margin:0;min-height:100%;background:var(--base);color:var(--ink);font:16px/1.55 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 :root[data-font=lg] body{font-size:18px}
 button,input,textarea,select{font:inherit;color:inherit}button{background:none;border:0;cursor:pointer;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:10px}
@@ -33,7 +33,7 @@ button,input,textarea,select{font:inherit;color:inherit}button{background:none;b
 <body>
 
 <style>
-.bg{position:fixed;left:0;top:0;width:100vw;height:100vh;height:100lvh;z-index:0;overflow:hidden;background:var(--base);pointer-events:none}
+.bg{position:fixed;left:0;top:0;width:100vw;height:calc(100vh + 260px);height:calc(100lvh + 260px);z-index:0;overflow:hidden;background:var(--base);pointer-events:none}
 .bg .orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.75}
 .bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .bg .shade{position:absolute;inset:0;background:linear-gradient(180deg,var(--scrim),transparent 30%,transparent 60%,var(--scrim))}
@@ -304,7 +304,7 @@ dusk:{name:'暮蓝',mode:'dark',base:'#0F1320',orbs:[['#2B3F78',-10,-10,70],['#7
 function gearPath(){const n=14,R=190,r=160,pts=[];for(let i=0;i<n*4;i++){const a=i/(n*4)*Math.PI*2,rr=(i%4<2)?R:r;pts.push([210+rr*Math.cos(a),210+rr*Math.sin(a)])}return'M'+pts.map(p=>p.map(v=>v.toFixed(1)).join(' ')).join('L')+'Z'}
 const BGM=Math.max(screen.width||800,screen.height||800,innerWidth,innerHeight);
 let bgH=0;let paintedKey='';const bgKey=()=>S.prefs.theme+'|'+(S.prefs.bg||'')+'|'+S.prefs.font;
-async function paintBg(){paintedKey=bgKey();if(!bgH){bgH=Math.max(innerHeight,screen.height||0);$('#bg').style.height=bgH+'px'}const p=S.prefs,T=THEMES[p.theme]||THEMES.patina,mode=p.bg?'dark':T.mode;
+async function paintBg(){paintedKey=bgKey();const p=S.prefs,T=THEMES[p.theme]||THEMES.patina,mode=p.bg?'dark':T.mode;
  document.documentElement.dataset.mode=mode;document.documentElement.dataset.font=p.font;
  document.documentElement.style.setProperty('--base',p.bg?'#0B0F0E':T.base);
  const bg=$('#bg');
