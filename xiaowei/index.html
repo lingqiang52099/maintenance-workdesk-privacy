@@ -287,7 +287,7 @@ function openDB(){return new Promise(res=>{try{const r=indexedDB.open('wsb-v1',1
 const tx=(store,mode,fn)=>new Promise(res=>{if(!DB)return res(null);try{const t=DB.transaction(store,mode),s=t.objectStore(store),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)}catch(e){res(null)}});
 const mem={};
 const imgPut=async(id,v)=>{mem[id]=v;await tx('img','readwrite',s=>s.put(v,id))};
-const imgGet=async id=>mem[id]||(mem[id]=await tx('img','readonly',s=>s.get(id)));
+const imgGet=async id=>{if(mem[id])return mem[id];let v=await tx('img','readonly',s=>s.get(id));if(!v&&typeof remoteImg==='function')v=await remoteImg(id);if(v)mem[id]=v;return v};
 const imgDel=async ids=>{for(const id of ids){delete mem[id];if(urls[id+'t'])URL.revokeObjectURL(urls[id+'t']);if(urls[id+'f'])URL.revokeObjectURL(urls[id+'f']);delete urls[id+'t'];delete urls[id+'f'];await tx('img','readwrite',s=>s.delete(id))}};
 const urls={};
 async function imgURL(id,full){const k=id+(full?'f':'t');if(urls[k])return urls[k];const v=await imgGet(id);if(!v)return'';return urls[k]=URL.createObjectURL(full?v.blob:(v.thumb||v.blob))}
@@ -313,7 +313,8 @@ notes:[{id:uid(),cat:'c1',title:'怎么判断电动机好坏',text:'1. 断电，
 contacts:[{id:uid(),name:'注塑机售后（示例）',type:'厂家售后',phone:'400-000-0000',note:'注塑机 1、3 号'},{id:uid(),name:'电气配件供应商（示例）',type:'供应商',phone:'138 0000 0000',note:'继电器、接触器'}],
 prefs:{theme:'patina',bg:null,font:'std',name:'李工'},v:2}};
 let S=null;
-const save=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>tx('kv','readwrite',s=>s.put(S,'state')),250)}})();
+const saveLocal=(()=>{let t;return()=>{clearTimeout(t);t=setTimeout(()=>tx('kv','readwrite',s=>s.put(S,'state')),250)}})();
+const save=()=>{try{stamp()}catch(e){}saveLocal();if(typeof scheduleSync==='function')scheduleSync()};
 
 /* ---------- 背景 ---------- */
 const THEMES={patina:{name:'铜绿',mode:'dark',base:'#0E1716',orbs:[['#2F7F70',-10,-8,70],['#8C6A38',60,55,60],['#1E4456',-20,70,55]]},
@@ -558,6 +559,8 @@ function V_me(){const p=S.prefs;
  return`<div class="mehead"><button class="avbtn" style="width:96px;height:96px" data-act="avatar" aria-label="更换头像">${ava(96)}</button><span class="ch">${p.avatar?'点头像更换':'点头像设置照片'}</span></div>
  <div class="sec"><b>常用联系人</b><span>厂家售后、供应商、同事</span><button class="r" data-act="addContact">添加</button></div>
  ${S.contacts.length?`<div class="glass">${S.contacts.map(c=>`<div class="contact" data-lp="contact:${c.id}"><div class="grow"><div class="row" style="gap:8px"><span style="font-size:16px;font-weight:500">${esc(c.name)}</span><span class="chipbtn" style="height:22px;font-size:11px;padding:0 8px">${esc(c.type)}</span></div><div class="ph">${esc(c.phone)}</div>${c.note?`<div style="font-size:12px;color:var(--ink3)">${esc(c.note)}</div>`:''}</div><button class="cbtn" data-ccopy="${c.id}" aria-label="复制号码">${ic('copy',18)}</button><a class="cbtn call" href="tel:${esc(c.phone.replace(/[^\d+]/g,''))}" aria-label="拨打">${ic('phone',18)}</a></div>`).join('')}</div><p class="hint" style="margin-top:8px">长按联系人可以修改或删除</p>`:'<div class="glass empty">还没有联系人。设备厂家售后、配件供应商的电话存在这里，出问题时一点就能拨。</div>'}
+ <div class="sec"><b>云同步</b><span>手机和电脑自动保持一致</span></div>
+ <div class="glass bkcard">${SY?`<div class="k">已连接 ${esc(SY.owner)}/${esc(SY.repo)}</div><div class="m" id="syncLine" style="${SY.err?'color:var(--danger)':''}">${esc(syncLabel())}</div><div class="acts"><button class="btn" data-act="syncNow">立即同步</button><button class="btn soft" data-act="syncOff">断开</button></div>`:`<div class="k">还没有开启</div><div class="m">开启后，手机上记的电脑上也能看到，反过来也一样，照片也会同步。</div><div class="acts"><button class="btn" data-act="syncSetup">开启云同步</button></div>`}</div>
  <div class="sec"><b>数据备份与恢复</b></div>
  <div class="glass bkcard"><div class="k">${bk}</div><div class="m">内容只存在这台手机上。换手机前先导出备份，在新手机上恢复就能接着用。</div><div class="acts"><button class="btn" data-act="exportBk">导出备份</button><button class="btn soft" data-act="importBk">从备份恢复</button></div></div>
  <div class="sec"><b>外观</b><span>背景会用在所有页面</span></div>
@@ -569,6 +572,64 @@ function V_me(){const p=S.prefs;
  ${STORE_OK?'':'<div class="warnline">这个浏览器不允许长期保存数据，刷新后内容会丢失。</div>'}
  <div class="sec"><b>关于</b></div>
  <div class="glass"><button class="set" data-act="privacy"><span class="grow">隐私说明</span></button><div class="set"><span class="grow">版本</span><span class="v">小维快修 WeiFix · 第一版</span></div></div>`}
+
+/* ---------- 云同步：数据放在你自己的 GitHub 私有仓库 ---------- */
+const COLS=['shops','devices','todos','normal','faults','flows','mods','pws','parts','notes','ncats','contacts'];
+let H0=null,SY=null,syncing=false,syncState='';
+function snapshot(){const m={};COLS.forEach(c=>(S[c]||[]).forEach(r=>{const {u,...x}=r;m[c+':'+r.id]=JSON.stringify(x)}));
+ Object.entries(S.know||{}).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,v])=>{const {u,...x}=v||{};m['know:'+d+':'+k]=JSON.stringify(x)}));
+ m['pref:avatar']=String(S.prefs.avatar||'');return m}
+function stamp(){const now=Date.now(),m=snapshot();if(!H0){H0=m;return}S.del=S.del||{};
+ for(const k in m)if(H0[k]!==m[k]){if(k==='pref:avatar')S.prefs.avatarU=now;else if(k.startsWith('know:')){const [,d,sec]=k.split(':');if(S.know[d]&&S.know[d][sec])S.know[d][sec].u=now}else{const i=k.indexOf(':'),c=k.slice(0,i),id=k.slice(i+1);const r=(S[c]||[]).find(x=>x.id===id);if(r)r.u=now}}
+ for(const k in H0)if(!(k in m)&&k!=='pref:avatar')S.del[k]=now;H0=m}
+function merge(R){const del={...(R.del||{})};for(const [k,v] of Object.entries(S.del||{}))del[k]=Math.max(del[k]||0,v);
+ COLS.forEach(c=>{const L=S[c]||[],Rm=R[c]||[],map=new Map();L.forEach(r=>map.set(r.id,r));Rm.forEach(r=>{const l=map.get(r.id);if(!l||(r.u||0)>(l.u||0))map.set(r.id,r)});
+  const ids=[...L.map(r=>r.id),...Rm.map(r=>r.id).filter(id=>!L.some(x=>x.id===id))];S[c]=ids.map(id=>map.get(id)).filter(r=>!((del[c+':'+r.id]||0)>=(r.u||0)))});
+ const K={};const put=(src)=>Object.entries(src||{}).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,v])=>{K[d]=K[d]||{};const cur=K[d][k];if(!cur||(v.u||0)>(cur.u||0))K[d][k]=v}));put(S.know);put(R.know);
+ for(const d in K)for(const k in K[d])if((del['know:'+d+':'+k]||0)>=(K[d][k].u||0))delete K[d][k];S.know=K;
+ if(R.prefs&&(R.prefs.avatarU||0)>(S.prefs.avatarU||0)){S.prefs.avatar=R.prefs.avatar||null;S.prefs.avatarU=R.prefs.avatarU}
+ S.del=del;if(!R.sample)S.sample=0;H0=snapshot()}
+const forSync=()=>({...S,prefs:{avatar:S.prefs.avatar||null,avatarU:S.prefs.avatarU||0}});
+const saveSY=()=>tx('kv','readwrite',s=>s.put(SY,'sync'));
+const gh=(path,opt={})=>fetch(`https://api.github.com/repos/${SY.owner}/${SY.repo}${path}`,{cache:'no-store',...opt,headers:{Authorization:'Bearer '+SY.token,Accept:'application/vnd.github+json',...(opt.headers||{})}});
+const b64s=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)};
+const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
+const blob64=b=>toDataURL(b).then(u=>u&&u.split(',')[1]);
+async function remoteImg(id){if(!SY)return null;try{const g=p=>gh('/contents/img/'+p,{headers:{Accept:'application/vnd.github.raw+json'}}).then(r=>r.ok?r.blob():null);
+ const blob=await g(id);if(!blob)return null;const thumb=await g(id+'_t');const v={blob,thumb};await tx('img','readwrite',s=>s.put(v,id));return v}catch(e){return null}}
+let remoteNames=null;
+async function listRemote(){remoteNames=new Set();const r=await gh('/contents/img');if(r.ok){(await r.json()).forEach(f=>remoteNames.add(f.name))}}
+async function uploadImgs(){if(!remoteNames)await listRemote();for(const id of allImgIds()){if(remoteNames.has(id))continue;const v=await tx('img','readonly',s=>s.get(id));if(!v)continue;
+ const up=async(name,b)=>{if(!b)return true;const r=await gh('/contents/img/'+name,{method:'PUT',body:JSON.stringify({message:'photo',content:await blob64(b)})});return r.ok||r.status===422};
+ if(await up(id,v.blob)){await up(id+'_t',v.thumb);remoteNames.add(id)}}}
+let syncT=null;function scheduleSync(){if(!SY)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),3000)}
+function setSync(st){syncState=st;const el=document.getElementById('syncLine');if(el)el.textContent=syncLabel()}
+const syncLabel=()=>!SY?'':syncing?'正在同步…':SY.err?'同步失败：'+SY.err:SY.last?'已同步 · '+fmt(SY.last):'等待同步';
+async function syncNow(retry=0){if(!SY||syncing)return;if(!navigator.onLine){SY.err='没有网络，联网后会自动同步';setSync();return}syncing=true;setSync();let changed=false;
+ try{const r=await gh('/contents/data/state.json');let sha,remote=null;
+  if(r.status===200){const j=await r.json();sha=j.sha;let txt=j.encoding==='base64'&&j.content?unb64(j.content):await (await gh('/contents/data/state.json',{headers:{Accept:'application/vnd.github.raw+json'}})).text();remote=JSON.parse(txt)}
+  else if(r.status===401)throw new Error('同步密钥无效或已过期');
+  else if(r.status===403)throw new Error('同步密钥没有这个仓库的权限');
+  else if(r.status===404){const rr=await gh('');if(!rr.ok)throw new Error('找不到仓库 '+SY.owner+'/'+SY.repo)}
+  else throw new Error('GitHub 返回 '+r.status);
+  if(remote){const before=JSON.stringify(forSync());merge(remote);tx('kv','readwrite',s=>s.put(S,'state'));changed=JSON.stringify(forSync())!==before}
+  await uploadImgs();
+  const out=JSON.stringify(forSync());
+  if(!remote||out!==JSON.stringify({...remote,prefs:{avatar:remote.prefs?.avatar||null,avatarU:remote.prefs?.avatarU||0}})){
+   const p=await gh('/contents/data/state.json',{method:'PUT',body:JSON.stringify({message:'sync '+new Date().toISOString(),content:b64s(out),...(sha?{sha}:{})})});
+   if((p.status===409||p.status===422)&&retry<2){syncing=false;return syncNow(retry+1)}
+   if(!p.ok)throw new Error('上传失败（'+p.status+'）')}
+  SY.last=Date.now();SY.err='';saveSY()}
+ catch(e){SY.err=e.message||'网络错误';saveSY()}
+ finally{syncing=false;setSync();if(changed&&!sheetOpen){render();paintBg()}}}
+function setupSync(){form({title:'设置云同步',hint:'数据存到你自己的 GitHub 私有仓库，手机和电脑填同样的内容就会自动同步。',fields:[{k:'owner',label:'GitHub 用户名',req:1},{k:'repo',label:'私有仓库名',req:1,ph:'weifix-data'},{k:'token',label:'同步密钥（github_pat_ 开头）',req:1,ph:'粘贴生成的密钥'}],data:SY||{owner:'lingqiang52099',repo:'weifix-data'},saveLabel:'连接',
+ onSave:async o=>{SY={owner:o.owner,repo:o.repo,token:o.token.trim(),last:0,err:''};toast('正在连接…',3000);
+  const t=await gh('');if(!t.ok){toast(t.status===404?'找不到仓库，检查用户名、仓库名和密钥权限':'密钥无效，请重新复制',3500);SY=null;return}
+  const r=await gh('/contents/data/state.json');
+  if(r.status===200&&S.sample){const j=await r.json();const txt=j.encoding==='base64'&&j.content?unb64(j.content):await (await gh('/contents/data/state.json',{headers:{Accept:'application/vnd.github.raw+json'}})).text();
+   const R=JSON.parse(txt),p=S.prefs;S={...R,v:2,prefs:{...p,avatar:R.prefs?.avatar||null,avatarU:R.prefs?.avatarU||0}};H0=snapshot();tx('kv','readwrite',s=>s.put(S,'state'))}
+  else if(r.status===404&&S.sample&&await confirmBox('先清空示例数据再开始同步？','选“清空”，云端只保存你自己的内容。','清空',false)){const p=S.prefs;S={...SAMPLE(),shops:[],devices:[],todos:[],faults:[],mods:[],pws:[],parts:[],notes:[],ncats:[],contacts:[],know:{},sample:0,prefs:p};H0=null;stamp();tx('kv','readwrite',s=>s.put(S,'state'))}
+  await saveSY();render();await syncNow();render();toast(SY.err?'连接了，但'+SY.err:'云同步已开启')}})}
 
 /* ---------- 备份：导出为一个文件（含照片原图），在新手机上导入 ---------- */
 const toDataURL=b=>new Promise(r=>{if(!b)return r(null);const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
@@ -589,7 +650,7 @@ async function importBackup(){const i=document.createElement('input');i.type='fi
   if(!await confirmBox('用备份覆盖现在的内容？',`备份时间：${fmtD(data.exported)}。现在手机里的内容会被替换。`,'恢复',true))return;
   toast('正在恢复…',4000);await tx('img','readwrite',s=>s.clear());for(const k in mem)delete mem[k];for(const k in urls){URL.revokeObjectURL(urls[k]);delete urls[k]}
   for(const [id,v] of Object.entries(data.images||{})){const blob=v.full?await (await fetch(v.full)).blob():null;if(!blob)continue;const thumb=v.thumb?await (await fetch(v.thumb)).blob():null;await imgPut(id,{blob,thumb})}
-  S=data.state;S.v=2;S.contacts=S.contacts||[];S.ncats=S.ncats||[];save();stack=[{v:'home'}];await paintBg();render(true);toast('恢复完成')};i.click()}
+  S=data.state;S.v=2;S.contacts=S.contacts||[];S.ncats=S.ncats||[];H0=null;save();stack=[{v:'home'}];await paintBg();render(true);toast('恢复完成')};i.click()}
 function editContact(c){form({title:c?'修改联系人':'添加联系人',fields:[{k:'name',label:'名称',req:1,ph:'例如：海天注塑机售后、张工'},{k:'type',label:'类别',type:'select',opts:CTYPES},{k:'phone',label:'电话',req:1,ph:'手机或座机'},{k:'note',label:'备注',ph:'例如：负责哪些设备、上班时间'}],data:c||{type:CTYPES[0]},onSave:o=>{if(c)Object.assign(c,o);else S.contacts.push({id:uid(),...o});save();render()},onDelete:c&&(async()=>{if(await confirmBox('删除这个联系人？',c.name)){S.contacts=S.contacts.filter(x=>x!==c);save();render()}})})}
 
 /* ---------- 搜索 ---------- */
@@ -717,6 +778,9 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  case'avatar':menu('头像',[{label:S.prefs.avatar?'更换照片':'选择照片',icon:'img',run:async()=>{const f=await pickFiles(false);if(!f.length)return;if(S.prefs.avatar)imgDel([S.prefs.avatar]);S.prefs.avatar=(await addFiles(f))[0];save();render()}},...(S.prefs.avatar?[{label:'移除头像',icon:'trash',danger:1,run:()=>{imgDel([S.prefs.avatar]);S.prefs.avatar=null;save();render()}}]:[])]);break;
  case'addContact':editContact();break;
  case'exportBk':exportBackup();break;
+ case'syncSetup':setupSync();break;
+ case'syncNow':await syncNow();render();toast(SY&&!SY.err?'已同步':'同步失败：'+(SY?.err||''));break;
+ case'syncOff':if(await confirmBox('断开云同步？','这台设备上的内容保留，以后不再自动同步。云端的数据也不会删除。','断开',false)){SY=null;tx('kv','readwrite',s=>s.delete('sync'));render()}break;
  case'importBk':importBackup();break;
  case'editName':form({title:'称呼',fields:[{k:'name',label:'首页怎么称呼你',ph:'例如：李工'}],data:S.prefs,onSave:o=>{S.prefs.name=o.name;save();render()}});break;
  case'font':S.prefs.font=S.prefs.font==='lg'?'std':'lg';save();paintBg();render();break;
@@ -752,7 +816,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetOpen)closeShee
  if(S&&S.v===1){S.ncats=S.ncats||[];if(S.notes.some(n=>!n.cat)){const c={id:uid(),name:'未分类'};S.ncats.push(c);S.notes.forEach(n=>{if(!n.cat)n.cat=c.id})}S.v=2;save()}
  if(S&&!S.contacts){S.contacts=[];save()}
  if(!S||S.v!==2){S=SAMPLE();save()}
- const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))stack=[{v:h}];await paintBg();render(true);setTimeout(checkAlarms,1500)})();
+ const h=location.hash.slice(1);if(TABS.some(t=>t[0]===h))stack=[{v:h}];await paintBg();render(true);setTimeout(checkAlarms,1500);
+ stamp();SY=await tx('kv','readonly',s=>s.get('sync'))||null;if(SY)syncNow();
+ document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncNow()});
+ window.addEventListener('online',()=>syncNow());setInterval(()=>{if(document.visibilityState==='visible')syncNow()},60000)})();
 }
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){navigator.serviceWorker.register('sw.js').catch(()=>{})}</script>
