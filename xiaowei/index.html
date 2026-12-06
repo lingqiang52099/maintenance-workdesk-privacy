@@ -289,10 +289,10 @@ function openDB(){return new Promise(res=>{try{const r=indexedDB.open('wsb-v1',1
 const tx=(store,mode,fn)=>new Promise(res=>{if(!DB)return res(null);try{const t=DB.transaction(store,mode),s=t.objectStore(store),q=fn(s);t.oncomplete=()=>res(q&&q.result);t.onerror=()=>res(null)}catch(e){res(null)}});
 const mem={};
 const imgPut=async(id,v)=>{mem[id]=v;await tx('img','readwrite',s=>s.put(v,id))};
-const imgGet=async id=>{if(mem[id])return mem[id];let v=await tx('img','readonly',s=>s.get(id));if(!v&&typeof remoteImg==='function')v=await remoteImg(id);if(v)mem[id]=v;return v};
+const imgGet=async id=>{if(mem[id])return mem[id];let v=await tx('img','readonly',s=>s.get(id));if(!v&&typeof remoteImg==='function')v=await remoteImg(id);if(v&&!v.partial)mem[id]=v;return v};
 const imgDel=async ids=>{for(const id of ids){delete mem[id];if(urls[id+'t'])URL.revokeObjectURL(urls[id+'t']);if(urls[id+'f'])URL.revokeObjectURL(urls[id+'f']);delete urls[id+'t'];delete urls[id+'f'];await tx('img','readwrite',s=>s.delete(id))}};
 const urls={};
-async function imgURL(id,full){const k=id+(full?'f':'t');if(urls[k])return urls[k];const v=await imgGet(id);if(!v)return'';return urls[k]=URL.createObjectURL(full?v.blob:(v.thumb||v.blob))}
+async function imgURL(id,full){const k=id+(full?'f':'t');if(urls[k])return urls[k];const v=await imgGet(id);if(!v)return'';const u=URL.createObjectURL(full?v.blob:(v.thumb||v.blob));if(!v.partial)urls[k]=u;return u}
 async function makeThumb(file){try{const bm=await createImageBitmap(file);const m=520,s=Math.min(1,m/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*s);c.height=Math.round(bm.height*s);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}catch(e){return null}}
 async function addFiles(files){const ids=[];toast('正在保存照片…',600);for(const f of files){if(!f.type.startsWith('image/'))continue;const id=uid();await imgPut(id,{blob:f,thumb:await makeThumb(f)});ids.push(id)}return ids}
 function hydrate(root=document){root.querySelectorAll('img[data-img]:not([src])').forEach(async el=>{const u=await imgURL(el.dataset.img,el.dataset.full);if(u)el.src=u})}
@@ -573,7 +573,7 @@ function V_me(){const p=S.prefs;
  ${S.sample?`<div class="glass" style="margin-top:12px"><button class="set" data-act="clearSample" style="color:var(--danger)"><span class="grow">清空示例数据，开始录入自己的</span></button></div>`:''}
  ${STORE_OK?'':'<div class="warnline">这个浏览器不允许长期保存数据，刷新后内容会丢失。</div>'}
  <div class="sec"><b>关于</b></div>
- <div class="glass"><button class="set" data-act="privacy"><span class="grow">隐私说明</span></button><div class="set"><span class="grow">版本</span><span class="v">小维快修 WeiFix · 1.2（云同步）</span></div></div>`}
+ <div class="glass"><button class="set" data-act="privacy"><span class="grow">隐私说明</span></button><div class="set"><span class="grow">版本</span><span class="v">小维快修 WeiFix · 1.3（云同步）</span></div></div>`}
 
 /* ---------- 云同步：数据放在你自己的 GitHub 私有仓库 ---------- */
 const COLS=['shops','devices','todos','normal','faults','flows','mods','pws','parts','notes','ncats','contacts'];
@@ -598,12 +598,14 @@ const b64s=str=>{const b=new TextEncoder().encode(str);let s='';for(let i=0;i<b.
 const unb64=b=>new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g,'')),c=>c.charCodeAt(0)));
 const blob64=b=>toDataURL(b).then(u=>u&&u.split(',')[1]);
 async function remoteImg(id){if(!SY)return null;try{const g=p=>gh('/contents/img/'+p,{headers:{Accept:'application/vnd.github.raw+json'}}).then(r=>r.ok?r.blob():null);
- const blob=await g(id);if(!blob)return null;const thumb=await g(id+'_t');const v={blob,thumb};await tx('img','readwrite',s=>s.put(v,id));return v}catch(e){return null}}
+ const [blob,thumb]=await Promise.all([g(id),g(id+'_t')]);if(!blob&&!thumb)return null;if(!blob)return{blob:thumb,thumb,partial:1};
+ const v={blob,thumb};await tx('img','readwrite',s=>s.put(v,id));return v}catch(e){return null}}
 let remoteNames=null;
 async function listRemote(){remoteNames=new Set();const r=await gh('/contents/img');if(r.ok){(await r.json()).forEach(f=>remoteNames.add(f.name))}}
-async function uploadImgs(){if(!remoteNames)await listRemote();for(const id of allImgIds()){if(remoteNames.has(id))continue;const v=await tx('img','readonly',s=>s.get(id));if(!v)continue;
- const up=async(name,b)=>{if(!b)return true;const r=await gh('/contents/img/'+name,{method:'PUT',body:JSON.stringify({message:'photo',content:await blob64(b)})});return r.ok||r.status===422};
- if(await up(id,v.blob)){await up(id+'_t',v.thumb);remoteNames.add(id)}}}
+async function uploadImgs(){for(const id of allImgIds()){if(!SY)return;if(remoteNames.has(id))continue;const v=await tx('img','readonly',s=>s.get(id));if(!v)continue;
+ const up=async(name,b)=>{if(!b)return true;if(b.size>40e6)return false;try{const r=await gh('/contents/img/'+name,{method:'PUT',body:JSON.stringify({message:'photo',content:await blob64(b)})});return r.ok||r.status===422}catch(e){return false}};
+ if(v.thumb)await up(id+'_t',v.thumb);
+ if(await up(id,v.blob))remoteNames.add(id)}}
 let syncT=null;function scheduleSync(){if(!SY)return;clearTimeout(syncT);syncT=setTimeout(()=>syncNow(),3000)}
 function syncIcon(){if(!SY)return'';if(syncing)return`<span class="spin" style="display:inline-flex">${ic('sync',15)}</span>同步中`;if(SY.err)return`${ic('cloud',15)}未同步`;return`${ic('cloud',15)}已同步`}
 function setSync(st){syncState=st;const el=document.getElementById('syncLine');if(el){el.textContent=syncLabel();el.style.color=SY&&SY.err?'var(--danger)':''}const d=document.getElementById('syncDot');if(d){d.innerHTML=syncIcon();d.classList.toggle('err',!!(SY&&SY.err&&!syncing))}}
@@ -616,7 +618,6 @@ async function syncNow(retry=0){if(!SY||syncing)return;if(!navigator.onLine){SY.
   else if(r.status===404){const rr=await gh('');if(!rr.ok)throw new Error('找不到仓库 '+SY.owner+'/'+SY.repo)}
   else throw new Error('GitHub 返回 '+r.status);
   if(remote){const before=JSON.stringify(forSync());merge(remote);tx('kv','readwrite',s=>s.put(S,'state'));changed=JSON.stringify(forSync())!==before}
-  await uploadImgs();
   const out=JSON.stringify(forSync());
   if(!remote||out!==JSON.stringify({...remote,prefs:{avatar:remote.prefs?.avatar||null,avatarU:remote.prefs?.avatarU||0}})){
    const p=await gh('/contents/data/state.json',{method:'PUT',body:JSON.stringify({message:'sync '+new Date().toISOString(),content:b64s(out),...(sha?{sha}:{})})});
@@ -624,7 +625,9 @@ async function syncNow(retry=0){if(!SY||syncing)return;if(!navigator.onLine){SY.
    if(!p.ok)throw new Error('上传失败（'+p.status+'）')}
   SY.last=Date.now();SY.err='';saveSY()}
  catch(e){SY.err=e.message||'网络错误';saveSY()}
- finally{syncing=false;setSync();if(changed){if(!sheetOpen){render();paintBg()}toast('已从云端更新')}}}
+ finally{syncing=false;setSync();if(changed){if(!sheetOpen){render();paintBg()}toast('已从云端更新')}hydrate(document);uploadImgsBg()}}
+let imgUp=false;
+async function uploadImgsBg(){if(imgUp||!SY)return;imgUp=true;try{await listRemote();await uploadImgs()}catch(e){}finally{imgUp=false}}
 function setupSync(){form({title:'设置云同步',hint:'数据存到你自己的 GitHub 私有仓库，手机和电脑填同样的内容就会自动同步。',fields:[{k:'owner',label:'GitHub 用户名',req:1},{k:'repo',label:'私有仓库名',req:1,ph:'weifix-data'},{k:'token',label:'同步密钥（github_pat_ 开头）',req:1,ph:'粘贴生成的密钥'}],data:SY||{owner:'lingqiang52099',repo:'weifix-data'},saveLabel:'连接',
  onSave:async o=>{SY={owner:o.owner,repo:o.repo,token:o.token.trim(),last:0,err:''};toast('正在连接…',3000);
   const t=await gh('');if(!t.ok){toast(t.status===404?'找不到仓库，检查用户名、仓库名和密钥权限':'密钥无效，请重新复制',3500);SY=null;return}
