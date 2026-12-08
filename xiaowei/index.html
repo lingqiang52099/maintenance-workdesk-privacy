@@ -57,6 +57,15 @@ button,input,textarea,select{font:inherit;color:inherit}button{background:none;b
 .brand .bico{width:42px;height:42px;border-radius:12px;box-shadow:0 6px 16px -8px rgba(0,0,0,.6);flex:none}
 .brand .bt{font-size:21px;font-weight:700;letter-spacing:.06em;line-height:1.15}
 .brand .bs{font-size:11px;letter-spacing:.34em;color:var(--ink3);margin-top:3px}
+.course{display:flex;align-items:center;gap:14px;padding:16px 16px 16px 18px;width:100%;text-align:left;margin-bottom:16px;color:var(--ink)}
+.course .cic{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#F6C453,#E07B24);color:#1A1204;display:grid;place-items:center;flex:none}
+.course .ct{font-size:17px;font-weight:600}.course .cs{font-size:12px;color:var(--ink2);margin-top:2px}
+.cbar{height:5px;border-radius:3px;background:var(--glass2);margin-top:8px;overflow:hidden}.cbar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.lno{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--ink3);display:grid;place-items:center;font-size:13px;color:var(--ink2);flex:none}
+.lno.on{background:var(--acc);border-color:var(--acc);color:#0B1A17}
+.fig{padding:14px 16px;margin-bottom:12px;color:var(--ink)}.fig svg{display:block;max-width:420px;margin:0 auto}
+.lsec{padding:16px 18px;margin-bottom:12px}.lsec h3{margin:0 0 8px;font-size:16px;font-weight:600;color:var(--acc)}
+.lsec .lb{white-space:pre-wrap;font-size:15px;line-height:1.75;color:var(--ink)}.lsec .lb b{color:var(--acc2);font-weight:600}
 .syncdot{height:34px;padding:0 10px;border-radius:17px;display:flex;align-items:center;gap:5px;font-size:12px;color:var(--ink2);background:var(--glass);border:1px solid var(--line);white-space:nowrap}
 .syncdot.err{color:var(--danger)}.syncdot .spin{animation:spin 1s linear infinite}
 .avbtn{width:46px;height:46px;border-radius:50%;flex:none;padding:0}
@@ -280,7 +289,7 @@ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',down:'<path d="M12 4v16M6 14l6 6 6-6"
 edit:'<path d="M4 20h4L19 9l-4-4L4 16z"/>',trash:'<path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/>',img:'<rect x="3.5" y="5" width="17" height="14" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="M20.5 16l-5-5-8.5 8"/>',
 up:'<path d="M12 19V5M6 11l6-6 6 6"/>',dn:'<path d="M12 5v14M6 13l6 6 6-6"/>',eye:'<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
 copy:'<rect x="8.5" y="8.5" width="11" height="11" rx="2.5"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
-bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',wrench:'<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9"/><path d="M14.5 5.5L10 10"/>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',user:'<circle cx="12" cy="9" r="3.6"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/>',cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.5H14M5.5 21v-4.5H10"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',swap:'<path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"/>'};
+bell:'<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/>',wrench:'<path d="M14.5 5.5a4 4 0 0 0 4.9 4.9L21 12l-9 9-3-3 9-9"/><path d="M14.5 5.5L10 10"/>',folder:'<path d="M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z"/>',lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.5"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',phone:'<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',user:'<circle cx="12" cy="9" r="3.6"/><path d="M5.5 19a6.5 6.5 0 0 1 13 0"/>',cloud:'<path d="M7 18.5h10a4 4 0 0 0 .6-7.96A5.5 5.5 0 0 0 7 9.5a4.5 4.5 0 0 0 0 9z"/>',sync:'<path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3v4.5H14M5.5 21v-4.5H10"/>',bolt:'<path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/>',chev:'<path d="M9 6l6 6-6 6"/>',clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',swap:'<path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M17 20V4M13.5 7.5L17 4l3.5 3.5"/>'};
 const ic=(n,s=22,w=1.7)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round">${P[n]}</svg>`;
 
 /* ---------- 存储：IndexedDB（照片原图不压缩） ---------- */
@@ -533,6 +542,141 @@ function V_flow(id){const f=S.flows.find(x=>x.id===id);if(!f){back();return''}
  <div style="margin-top:18px"><button class="btn soft full" data-act="addSteps">${ic('plus',18)}继续添加步骤照片</button></div>
  <p class="hint">长按步骤照片可以调整顺序或删除　·　点照片看原图</p>`}
 
+/* ---------- 电工入门课（内置教材，只读；学习进度会同步） ---------- */
+const FIG={
+meter:`<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="万用表档位和插孔示意"><g fill="none" stroke="currentColor" stroke-width="2"><rect x="20" y="10" width="150" height="210" rx="18"/><rect x="38" y="24" width="114" height="40" rx="6"/><circle cx="95" cy="125" r="36"/><path d="M95 125 L95 95" stroke-width="4" stroke-linecap="round"/></g>
+<text x="95" y="51" text-anchor="middle" font-size="18" fill="currentColor">OL</text>
+<g font-size="11" fill="currentColor"><text x="40" y="96">V~</text><text x="134" y="96">V⎓</text><text x="30" y="132">Ω</text><text x="146" y="132">A</text><text x="48" y="168">蜂鸣</text><text x="118" y="168">二极管</text></g>
+<g><circle cx="52" cy="195" r="9" fill="none" stroke="#FF8A65" stroke-width="2"/><circle cx="95" cy="195" r="9" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="138" cy="195" r="9" fill="#E35050"/></g>
+<g font-size="12" fill="currentColor"><text x="190" y="40">转盘：先选“测什么”</text><text x="190" y="62" opacity=".75">V~ 交流  V⎓ 直流  Ω 电阻</text>
+<text x="190" y="160" fill="#FF8A65">A 孔：只在测电流时用</text><text x="190" y="182">COM：黑表笔，永远插这</text><text x="190" y="204" fill="#E35050">VΩ：红表笔，测电压、电阻</text></g>
+<g stroke="currentColor" stroke-opacity=".4" stroke-dasharray="3 3"><path d="M61 195 L186 156"/><path d="M104 195 L186 178"/><path d="M147 195 L186 200"/></g></svg>`,
+clamp:`<svg viewBox="0 0 360 170" width="100%" role="img" aria-label="钳形表只钳一根线"><g fill="none" stroke="currentColor" stroke-width="2.4">
+<path d="M40 120 C40 60 120 60 120 120"/><path d="M40 120 L40 150 L120 150 L120 120"/><circle cx="80" cy="100" r="7" fill="#7CC6B4" stroke="none"/>
+<path d="M220 120 C220 60 300 60 300 120"/><path d="M220 120 L220 150 L300 150 L300 120"/><circle cx="252" cy="100" r="7" fill="#E35050" stroke="none"/><circle cx="268" cy="100" r="7" fill="#E3B23C" stroke="none"/><circle cx="260" cy="86" r="7" fill="#5B8DEF" stroke="none"/></g>
+<g font-size="13" fill="currentColor" text-anchor="middle"><text x="80" y="30" fill="#7CC6B4">对：只钳一根线</text><text x="80" y="48" opacity=".75">读数 = 这根线的电流</text>
+<text x="260" y="30" fill="#E35050">错：整根电缆一起钳</text><text x="260" y="48" opacity=".75">来回抵消，读数≈0</text></g></svg>`,
+sensor:`<svg viewBox="0 0 360 200" width="100%" role="img" aria-label="三线制传感器接线"><rect x="14" y="70" width="90" height="56" rx="12" fill="none" stroke="currentColor" stroke-width="2"/><text x="59" y="103" text-anchor="middle" font-size="13" fill="currentColor">传感器</text>
+<g stroke-width="4" stroke-linecap="round"><path d="M104 82 H200" stroke="#9B6B3E"/><path d="M104 98 H200" stroke="#222"/><path d="M104 114 H200" stroke="#3B6FD8"/></g>
+<g font-size="13" fill="currentColor"><text x="210" y="86">棕：+24V</text><text x="210" y="102">黑：信号 → PLC</text><text x="210" y="118">蓝：0V</text>
+<text x="14" y="160" fill="#7CC6B4">PNP：检测到物体 → 黑线出 +24V</text><text x="14" y="182" fill="#E3B23C">NPN：检测到物体 → 黑线被拉到 0V</text></g></svg>`,
+contactor:`<svg viewBox="0 0 360 230" width="100%" role="img" aria-label="接触器端子"><rect x="70" y="40" width="160" height="150" rx="12" fill="none" stroke="currentColor" stroke-width="2"/>
+<g font-size="12" fill="currentColor" text-anchor="middle"><text x="100" y="30">1/L1</text><text x="150" y="30">3/L2</text><text x="200" y="30">5/L3</text><text x="100" y="212">2/T1</text><text x="150" y="212">4/T2</text><text x="200" y="212">6/T3</text></g>
+<g fill="currentColor"><circle cx="100" cy="52" r="5"/><circle cx="150" cy="52" r="5"/><circle cx="200" cy="52" r="5"/><circle cx="100" cy="178" r="5"/><circle cx="150" cy="178" r="5"/><circle cx="200" cy="178" r="5"/></g>
+<rect x="110" y="95" width="80" height="40" rx="6" fill="none" stroke="#7CC6B4" stroke-width="2"/><text x="150" y="120" text-anchor="middle" font-size="12" fill="#7CC6B4">线圈 A1 A2</text>
+<g font-size="12" fill="currentColor"><text x="244" y="70">上面进电</text><text x="244" y="88" opacity=".7">接断路器</text><text x="244" y="170">下面出电</text><text x="244" y="188" opacity=".7">接电机</text>
+<text x="4" y="110" opacity=".85">13-14 常开</text><text x="4" y="128" opacity=".85">21-22 常闭</text></g></svg>`};
+
+const LESSONS=[
+{id:'safe',t:'安全第一：先保命，再修设备',sub:'断电、上锁挂牌、验电三步法',sec:[
+['为什么排在第一课','设备维修最大的风险不是修不好，而是触电。380V 能致命，220V 也会伤人，变频器断电后电容里还存着高压。下面这些规矩，每次都要做。'],
+['停电检修必做三件事','1. **断电**：断开设备的总断路器。只按“停止”按钮不算断电，停止只断了控制回路，主回路的接线端可能还有电。\n2. **上锁挂牌**：在断开的开关上挂“有人工作，禁止合闸”，能上锁就上锁，钥匙自己带着。\n3. **验电**：用万用表确认真的没电，再动手。'],
+['验电三步法（最关键）','1. 先在一个**确定有电**的地方测一下，证明表是好的。\n2. 再测要检修的地方，确认是 0V。\n3. 再回到有电的地方测一次，证明刚才测的时候表没坏。\n\n为什么这么麻烦？表坏了、档位错了、表笔断了，都会显示 0V，让你以为没电。'],
+['带电测量时','• 带电测量要经过培训，刚开始一定要有老师傅在旁边。\n• 先选好档位，再碰电路；测完先拿开表笔，再转档位。\n• 尽量单手操作，另一只手别扶柜子。\n• 手指放在表笔护指挡圈后面，站在干燥的地方。'],
+['容易忽略的危险','• **变频器、伺服驱动器**：断电后电容里还有几百伏，等 5~10 分钟（面板 CHARGE 灯灭，或按说明书），量一下 P、N 端电压降下来再动手。\n• **万用表等级**：表上印着 CAT III 600V、CAT IV 等，配电柜里至少用 CAT III。表笔破皮、断裂马上换。']],
+q:[['按了设备的“停止”按钮，能直接拆线吗？','不能。停止按钮只断开控制回路，主回路可能还有电。必须断开断路器、挂牌、验电。'],['验电时为什么要先在有电的地方测一下？','证明万用表是好的。表坏了也会显示 0V，会让你误以为没电。']],
+task:'找到车间某台设备的总断路器，请老师傅在旁边看着，按“验电三步法”完整练一遍。'},
+
+{id:'meter1',t:'万用表①：认识档位和插孔',sub:'测什么选什么档，红表笔插哪',fig:'meter',sec:[
+['它能干什么','量电压（有没有电、电压对不对）、量电阻（线圈和绕组断没断）、测通断（线断没断、开关接没接通）。维修里大部分判断都靠它。'],
+['转盘上的档位','• **V~ / ACV**：交流电压。量 220V、380V。\n• **V⎓ / DCV**：直流电压。量 24V（PLC、传感器、电磁阀的电源）。\n• **Ω**：电阻。量线圈、电机绕组、温度传感器。\n• **蜂鸣档**（像喇叭或声波的符号）：测通断，通的会“嘀”一声。\n• **二极管档**（三角加竖线的符号）：测二极管、整流桥。\n• **A / mA**：电流。维修时很少用万用表测电流，要把表串进电路，容易出事。测电流用钳形表。'],
+['插孔：最容易出事的地方','• 黑表笔永远插 **COM**。\n• 红表笔测电压、电阻、通断插 **VΩ** 孔；只有测电流才插 A 或 mA 孔。\n• **红表笔插在 A 孔去量电压 = 直接短路**，会打火、烧表。每次测电压前看一眼红表笔插在哪。'],
+['屏幕上的常见显示','• **OL**：超量程。测电阻显示 OL，意思是开路、断了。\n• **接近 0**：短路，或者两点是通的。\n• **数字前有负号**：直流时表笔接反了，读数本身没问题。\n• **读数一直跳**：表笔没接牢或接触不良。'],
+['自动量程和手动量程','自动量程的表只要选对“测什么”（V~、V⎓、Ω），量程它自己调。手动量程的表要选比被测值大的档：量 380V 选 750V 档；不知道多大，先选最大档再往下调。']],
+q:[['量 24V 电磁阀电源用哪个档？','直流电压档 V⎓（DCV）。'],['测电阻显示 OL 是什么意思？','开路，电阻无穷大。比如线圈断了。'],['红表笔插在 A 孔去量电压会怎样？','相当于用一根导线把电源短路，会打火、烧表，非常危险。']],
+task:'拿出你的万用表，对着这一课把每个档位和插孔认一遍，拍张照存到笔记里。'},
+
+{id:'meter2',t:'万用表②：电压、电阻、通断实测',sub:'三相电压、24V、电阻怎么测，读数怎么看',sec:[
+['测交流电压（带电测）','1. 转到 V~，红表笔插 VΩ。\n2. 三相 380V：L1-L2、L2-L3、L1-L3 之间都应该约 380V，三个值差不多。\n3. 任意一根火线对零线约 220V，对地线（PE）也约 220V。\n4. 三个线电压里某个明显偏低或为 0，多半是**缺相**，电机会“嗡嗡”响不转。'],
+['测直流 24V（带电测）','1. 转到 V⎓。\n2. 红表笔接 +24V，黑表笔接 0V（端子常写 0V、M 或 COM）。\n3. 正常在 23~25V 左右。低于 20V，查电源本身，或者是不是有负载短路、电流太大把电压拉低了。'],
+['测电阻（必须断电）','1. 断电、验电。最好把被测元件拆下一端线，不然会连带测到旁边的电路，读数不准。\n2. 转到 Ω，两根表笔先碰一下，看到接近 0（表笔本身的电阻）。\n3. 接元件两端读数：**OL = 断路；接近 0 = 短路；有一个合理阻值 = 大多是好的。**\n4. 带电测电阻会损坏万用表，读数也是错的。'],
+['测通断（必须断电）','转到蜂鸣档，“嘀”就是通。用来查线断没断、按钮按下后通不通、保险丝好不好、接触器触点吸合后通不通。'],
+['几个好习惯','• 测之前心里先想好“应该是多少”，读数和预期不一样的地方，就是线索。\n• 带电测时先接黑表笔再接红表笔，拆的时候先拆红表笔。\n• 每测到一个关键值就记下来，修完写进故障复盘。']],
+q:[['为什么测电阻前一定要断电？','带电测电阻会损坏万用表，而且读数不对。'],['24V 电源量出来只有 18V，可能是什么原因？','电源本身坏了、老化，或者负载太重（某个元件短路、电流过大）把电压拉低了。']],
+task:'在老师傅陪同下，到配电柜量一次三相电压：L1-L2、L2-L3、L1-L3，以及每相对零线的电压，记下来。'},
+
+{id:'clamp',t:'钳形表：不断线测电流',sub:'只钳一根线；查过载、缺相、三相不平衡',fig:'clamp',sec:[
+['它干什么','钳口夹住一根电线，就能读出这根线上流过的电流，不用断线、不用接线，又快又安全。电机过没过载、三相平不平衡，都靠它看。'],
+['正确用法','1. 转到 A~（交流电流）档。\n2. 张开钳口，**只钳住一根线**，导线尽量放在钳口中间，钳口要合紧。\n3. 读数。'],
+['最常见的错误','把整根电缆（里面有好几根线）一起钳进去，读数接近 0。这是因为几根线上的电流方向相反，互相抵消了。一定要把线分开，一根一根地钳。'],
+['用它判断什么','• **过载**：电机运行电流和铭牌上的额定电流比，长期超过额定 = 过载（机械卡、负载太大、电压偏低）。\n• **三相平衡**：三根线分别钳，三个值应该接近。相差超过 10% 左右就要查：接触器触点、端子松动、电机绕组。某一相是 0 = 缺相。\n• **漏电**（要用能测 mA 的漏电钳表）：把三根火线（有零线的连零线）一起钳进去，地线不钳。正常读数接近 0，读到明显的电流，说明有电漏到地上了。'],
+['两个技巧','• 电流太小读不准：把线在钳口里绕几圈，读数除以圈数。\n• 普通钳形表只能测交流，测直流电流要买带 DC A 档的钳表。']],
+q:[['把电机电缆整根钳进去，读数几乎为 0，电机坏了吗？','不是。三相电流互相抵消了，要把线分开单根钳。'],['电机额定电流 15A，钳得三相是 15A、15A、9A，说明什么？','三相不平衡，差了 40%。要查第三相：接触器触点、端子是否松动、电机绕组。']],
+task:'找一台正在运行的电机，分别钳三相电流，和铭牌额定电流对比，记到这台设备的档案里。'},
+
+{id:'motor',t:'三相电动机：看铭牌、测绕组、测绝缘',sub:'工厂里最多的设备，怎么判断好坏',sec:[
+['它干什么','把电变成转动，带动泵、风机、传送带、主轴。工厂里最常见的是三相异步电动机。'],
+['先看铭牌','功率 kW、电压 380V、**额定电流 A**、**接法（Y 星形 / △ 三角形）**、转速 r/min、防护等级 IP。维修时最常用的是额定电流和接法。'],
+['接线盒里的 6 个端子','上排 U1、V1、W1，下排 W2、U2、V2（不同电机排列可能不同，以盒盖图为准）。\n• 三片连接片**横着**把下排短接起来 = 星形 Y。\n• 三片连接片**竖着**上下连成三对 = 三角形 △。\n接法一定要和铭牌一致，接错会没劲或烧电机。'],
+['判断好坏（由简到难）','1. **看闻摸听**：外壳烫到手放不住、有焦糊味、转动时有刮擦声或周期性异响，都有问题。\n2. **测三相绕组电阻**（断电，拆掉连接片）：U1-U2、V1-V2、W1-W2 三组应该**基本相同**（相差在 5% 左右以内）。某组 OL = 这相绕组断了；某组明显偏小 = 匝间短路。小电机几欧到几十欧，大电机可能不到 1 欧，主要看三组差多少。\n3. **测对地绝缘**：用兆欧表（摇表）500V 档，每相绕组对电机外壳。低压电机一般**大于 0.5MΩ** 才能通电，好电机通常几十 MΩ 以上。用万用表电阻档量绕组对外壳，如果能读出数值而不是 OL，说明绝缘已经很差了。\n4. **测运行电流**：用钳形表，三相平衡、不超过额定电流。\n5. **手转轴**：断电后用手转，应该顺滑。卡、沉、有沙沙声，说明轴承坏了或转子扫膛。'],
+['常见故障对照','• 通电“嗡嗡”响但不转 → 缺相（查进线三相电压、接触器、保险）或者机械卡死。\n• 运行一会儿热继电器就跳 → 过载，测电流、查机械负载。\n• 冒烟、焦味、三组绕组阻值不平衡 → 绕组烧了，换电机或送修。\n• 振动大 → 地脚螺丝松、联轴器不对中、轴承坏。']],
+q:[['三相绕组电阻测得 2.1Ω、2.1Ω、OL，结论是什么？','第三相绕组断了，电机不能用，通电会缺相运行。'],['万用表量电机绕组对外壳显示 12kΩ，绝缘好吗？','很差。正常应该显示 OL（兆欧表测要大于 0.5MΩ），不能通电，要烘干或送修。']],
+task:'找一台停用的小电机，打开接线盒认一下接法，再按第 2 步测三组绕组电阻，存到笔记里。'},
+
+{id:'contactor',t:'交流接触器：电控的大开关',sub:'认端子、测线圈、测触点',fig:'contactor',sec:[
+['它干什么','一个“用小电控制大电”的开关。给线圈通上控制电（比如 AC220V 或 DC24V），里面的铁芯吸合，带动主触点把电机的大电流接通；线圈断电，弹簧把触点弹开。电机的启停基本都靠它。'],
+['认端子','• **线圈：A1、A2**。线圈电压印在侧面（AC220V、AC380V、DC24V 等），换接触器时线圈电压必须一样。\n• **主触点**：1/L1-2/T1、3/L2-4/T2、5/L3-6/T3。上面 L 进电（接断路器），下面 T 出电（接电机）。\n• **辅助触点**：13-14 常开（平时断，吸合时通）；21-22 常闭（平时通，吸合时断）。用来做自锁、互锁、指示灯。'],
+['判断好坏','1. **断电测线圈电阻** A1-A2：有几十到几千欧的阻值，线圈基本正常（规格不同差别很大）；OL = 线圈断；接近 0 = 线圈短路烧了。\n2. **断电测主触点**：蜂鸣档测 L1-T1，平时应该不通；用绝缘工具按下顶部衔铁（模拟吸合），应该通。三组都要试。辅助触点同样测。\n3. **通电测线圈电压**：按启动后测 A1-A2，看是不是额定电压。\n • 电压到了却不吸合 → 接触器本身坏（线圈断或机械卡）。\n • 电压没到 → 查控制回路：急停、停止按钮、热继电器常闭点、PLC 输出。\n4. **吸合后测主触点压降**：同一相上下口（L1 和 T1）之间的电压应该接近 0V。有几伏甚至更高，说明触点烧蚀、接触不良，要换。\n5. **看和听**：吸合时“嗡嗡”声很大，多半是铁芯脏了或短路环断了；触点发黑、有凹坑、粘死在一起，就该换了。']],
+q:[['按启动后 A1-A2 有 220V，但接触器不吸合，问题在哪？','接触器本身：线圈断了或机械卡住。先断电测线圈电阻。'],['接触器吸合了，L2 和 T2 之间量到 50V，说明什么？','这一相主触点烧蚀、接触不良，电机这一相电压不够，要换接触器。']],
+task:'找一个拆下来的旧接触器：认端子、测线圈电阻、按下衔铁测主触点和辅助触点的通断。'},
+
+{id:'sensor',t:'传感器：接近开关、光电开关',sub:'棕蓝黑三根线，NPN 和 PNP 别搞反',fig:'sensor',sec:[
+['它干什么','设备的“眼睛”。检测到物体（工件、金属块、气缸到位），就给 PLC 发一个信号。接近开关只能检测金属，不用碰到；光电开关用光检测，什么物体都行。'],
+['三线制接线（最常见）','• **棕线：+24V**\n• **蓝线：0V**\n• **黑线：信号**，接 PLC 输入点\n颜色基本是通用的，但以传感器标签或说明书为准。'],
+['NPN 和 PNP（更换时最容易错）','• **PNP**：检测到物体时，黑线输出 +24V。\n• **NPN**：检测到物体时，黑线被拉到 0V。\n更换必须和原来的一样，型号上会写 NPN 或 PNP，装错了 PLC 收不到信号。'],
+['判断好坏（按顺序）','1. **看指示灯**：拿扳手等金属靠近感应面，传感器尾部的灯应该亮或灭（会变化）。\n2. **测电源**：直流电压档，棕线和蓝线之间应有约 24V。没有电压就查电源和线，不是传感器的问题。\n3. **测信号**：\n • PNP：红表笔接黑线，黑表笔接蓝线。有物体约 24V，没物体约 0V。\n • NPN：红表笔接棕线，黑表笔接黑线。有物体约 24V，没物体约 0V。\n （信号线没接 PLC 时，没物体的读数可能不稳，这是正常的。）\n4. 传感器灯会变、信号也对，但 PLC 没反应 → 查到 PLC 的线有没有断、PLC 输入点的灯亮不亮。\n5. 电源正常，但灯不变、信号也不变 → 传感器坏了，换同型号的。'],
+['现场常见原因','• 安装松动、位置跑了，检测距离不够。接近开关只能检测几毫米，看型号上的 Sn 值。\n• 感应面被铁屑、油污盖住。\n• 线被压断、磨破，插头松了。\n• 被磕碰撞坏。']],
+q:[['PNP 传感器：棕蓝之间有 24V，金属靠近时灯不亮，黑线对蓝线是 0V，结论是什么？','电源正常，但传感器不动作。先检查安装距离，没问题就是传感器坏了。'],['原来装的是 NPN，手头只有 PNP，能直接换吗？','不能。信号极性相反，PLC 收不到信号。']],
+task:'找设备上的一个接近开关，用扳手靠近，看指示灯变化，再按第 3 步测一下信号电压。'},
+
+{id:'valve',t:'电磁阀：先分清是电的问题还是气的问题',sub:'手动按钮、线圈电压、线圈电阻',sec:[
+['它干什么','用电控制气路或油路的通断、换向。线圈通电产生磁力，推动阀芯，气缸就伸出或缩回。'],
+['认识它','• 线圈上写着电压：**DC24V**（最常见）或 AC220V，换线圈电压必须一样。\n• 有的插头带指示灯，通电就亮。\n• 阀体上一般有个**手动按钮**（小的红、黄或蓝色按钮，可以按或者用螺丝刀旋），不通电也能手动换向。'],
+['判断好坏（关键：先分清电和气）','1. **先手动**：按阀上的手动按钮。\n • 气缸能动 → 阀芯和气路是好的，问题在电。\n • 手动也不动 → 查气压（看压力表）、阀芯卡死、气缸本身。\n2. **看灯、听声音**：PLC 给信号时，插头灯亮不亮，有没有“咔”的一声。把螺丝刀靠近线圈顶部，有吸力说明线圈在工作。\n3. **测线圈电压**：通电时测线圈两端，DC24V 的阀应该有约 24V。没有电压 → 查 PLC 输出、中间继电器、线。\n4. **测线圈电阻**（断电，拔下插头）：DC24V 线圈一般几十到几百欧；OL = 线圈断；接近 0 = 短路。\n5. **线圈很烫、有焦味**：线圈快烧了，或者阀芯卡住（交流线圈卡住会很快烧坏）。'],
+['常见原因','线圈烧坏、插头松动、阀芯被脏东西或油泥卡住（气源过滤不好）、气压不够、密封圈坏了漏气。']],
+q:[['按手动按钮气缸能动，PLC 给信号时不动，问题在电还是在阀？','在电。测线圈电压，再测线圈电阻。'],['DC24V 线圈测电阻显示 OL，怎么办？','线圈断了，换一个同电压规格的线圈。']],
+task:'找一个电磁阀，找到手动按钮按一下看动作，再拔下插头测一下线圈电阻。'},
+
+{id:'temp',t:'温控器、温度传感器、固态继电器',sub:'温度上不去，按“传感器 → 温控表 → SSR → 加热圈”查',sec:[
+['它干什么','温控表读温度传感器的信号，和你设定的温度比较：低了就输出信号去加热，到了就停。注塑机料筒、烘箱、模温机都用。'],
+['一套系统四部分','温度传感器 → 温控表 → 输出元件（继电器或固态继电器 SSR）→ 加热圈。哪一环坏了温度都不对，按这个顺序查。'],
+['两种常用温度传感器','• **K 型热电偶**：两根线，**分正负**，接反了温度会反着变。它产生很小的毫伏电压，温度越高电压越大。好坏：拆下后测两根线之间应该是通的，电阻很小（几欧到几十欧）；OL = 断了。\n• **PT100 热电阻**：常见三根线（其中两根同色）。0℃ 时 100Ω，温度每升高 1℃ 大约增加 0.39Ω。**室温 20℃ 左右约 108Ω，100℃ 约 138Ω**。好坏：拆下测电阻，和当前温度对照；OL = 断；阻值离谱 = 坏。'],
+['看温控表找问题','• 显示 HHHH、LLLL、----、断线等字样（不同品牌不一样，看说明书）→ 多数是传感器断线或者接错了。\n• 温度乱跳 → 传感器接触不良或线受干扰。\n• 温度一直上不去 → 看温控表的 **OUT 输出灯**：\n • 灯亮 → 温控表在叫加热，问题在后面：SSR、加热圈、线。\n • 灯不亮 → 温控表认为温度够了，查设定值、传感器，或温控表坏了。'],
+['固态继电器 SSR','• 输入端（一般标 3+、4-）接温控表输出，常见 DC 3~32V 控制。\n• 输出端（1、2）串在加热回路里。\n• 判断：温控表叫加热时，输入端应有直流电压；这时输出端 1-2 之间的压降应该很小（1~2V 左右），加热圈有电。输入有电压，输出两端却还是几百伏 → SSR 坏了，不导通。\n• 最常见的坏法是**击穿**：不叫加热也一直通，温度一直往上冲。'],
+['加热圈','断电测电阻，有几十欧的阻值是正常的；OL = 断了。钳形表钳加热圈的线，有电流说明它在加热。']],
+q:[['料筒某一区温度上不去，温控表 OUT 灯一直亮，下一步查什么？','查 SSR 和加热圈：SSR 输出端压降、加热圈电阻，钳一下加热圈的线有没有电流。'],['PT100 在室温下测得 108Ω，正常吗？','正常，20℃ 左右就是 108Ω 上下。']],
+task:'找一个 PT100 或热电偶，拆下后测电阻或通断，对照这一课判断好坏。'},
+
+{id:'flow',t:'综合实战：电机不启动，一步步查',sub:'电源 → 保护 → 控制 → 接触器 → 电机 → 机械',sec:[
+['原则','从电源往负载查，从简单到复杂。先看、再测，不要一上来就换零件。'],
+['排查顺序','1. **问清楚**：什么时候开始的？之前有没有异常？有没有报警？\n2. **看面板**：有没有报警、急停是不是按下了、安全门有没有关、气压够不够。\n3. **看保护**：断路器跳没跳？热继电器跳没跳（复位按钮弹出）？保险熔断没有？跳了先查原因，再复位。\n4. **测电源**：断路器下口三相电压正不正常（约 380V，三相平衡）。\n5. **按启动，看接触器吸不吸**：\n • 不吸：测 A1-A2 线圈电压。有电压不吸 = 接触器坏；没电压 = 控制回路断了（急停、停止按钮、热继常闭、PLC 输出、控制电源），用电压法或蜂鸣档一点点查。\n • 吸合：测接触器下口 T1、T2、T3 的三相电压，不平衡 = 触点坏。\n6. 下口正常，电机还不转：断电测电机绕组和绝缘（第 5 课），手转电机轴看是不是机械卡死。\n7. **修好以后**：测运行电流，和额定电流比一下，然后在设备里记一条故障复盘。'],
+['一句话记住','**电源 → 保护 → 控制 → 接触器 → 电机 → 机械**']],
+q:[['热继电器跳了，直接复位再启动可以吗？','先查原因：测电流、查机械负载、查电机。不找原因，还会跳，甚至烧坏电机。']],
+task:'下次遇到电机不转，按这个顺序查一遍，在“故障复盘”里把每一步的结果记下来。'}];
+
+const fmtBody=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+const learned=id=>!!(S.learn&&S.learn[id]&&S.learn[id].v);
+function courseCard(){const n=LESSONS.filter(l=>learned(l.id)).length;
+ return`<button class="course glass" data-go="course"><div class="cic">${ic('bolt',24)}</div><div class="grow"><div class="ct">电工入门课</div><div class="cs">万用表、钳形表、电机、接触器、传感器、电磁阀、温控 · ${LESSONS.length} 课</div><div class="cbar"><i style="width:${n/LESSONS.length*100}%"></i></div><div class="cs" style="margin-top:4px">${n?`已学会 ${n} / ${LESSONS.length}`:'从第 1 课开始'}</div></div>${ic('chev',20)}</button>`}
+function V_course(){const n=LESSONS.filter(l=>learned(l.id)).length,next=LESSONS.find(l=>!learned(l.id));
+ return`<div class="ptitle"><button class="ibtn glass" data-act="back" aria-label="返回">${ic('back')}</button><h1 style="font-size:24px">电工入门课</h1></div>
+ <p class="lead">按顺序学，每课最后有小测验和现场练习。学完点“我学会了”，进度会同步到你的其他设备。</p>
+ <div class="glass" style="padding:16px 18px;margin-bottom:14px"><div class="row"><div class="grow"><div style="font-size:15px">已学会 ${n} / ${LESSONS.length} 课</div><div class="cbar" style="margin-top:8px"><i style="width:${n/LESSONS.length*100}%"></i></div></div>${next?`<button class="btn" style="height:42px;margin-left:14px" data-go="lesson:${next.id}">${n?'继续学':'开始学'}</button>`:''}</div></div>
+ <div class="glass">${LESSONS.map((l,i)=>`<button class="item row" data-go="lesson:${l.id}"><span class="lno ${learned(l.id)?'on':''}">${learned(l.id)?ic('check',14,2.6):i+1}</span><span class="grow"><span class="h" style="display:block">${esc(l.t)}</span><span class="m">${esc(l.sub)}</span></span></button>`).join('')}</div>`}
+let qShow=new Set();
+function V_lesson(id){const i=LESSONS.findIndex(l=>l.id===id),l=LESSONS[i];if(!l){back();return''}const nx=LESSONS[i+1];
+ return`<div class="ptitle"><button class="ibtn glass" data-act="back" aria-label="返回">${ic('back')}</button><span class="grow" style="color:var(--ink2);font-size:14px">第 ${i+1} 课 / 共 ${LESSONS.length} 课</span></div>
+ <h1 style="font-size:26px;font-weight:600;margin:0 4px 6px;line-height:1.3">${esc(l.t)}</h1><p class="lead" style="margin-top:0">${esc(l.sub)}</p>
+ ${l.fig?`<div class="glass fig">${FIG[l.fig]}</div>`:''}
+ ${l.sec.map(([h,b])=>`<div class="glass lsec"><h3>${esc(h)}</h3><div class="lb">${fmtBody(b)}</div></div>`).join('')}
+ <div class="sec"><b>考考你</b><span>先想一想，再点开答案</span></div>
+ <div class="glass">${l.q.map(([q,a],k)=>{const key=id+k,open=qShow.has(key);return`<button class="item" data-qa="${key}"><div class="h">${esc(q)}</div>${open?`<div class="p" style="-webkit-line-clamp:unset;color:var(--acc)">${esc(a)}</div>`:'<div class="m">点开看答案</div>'}</button>`}).join('')}</div>
+ <div class="sec"><b>现场练一练</b></div>
+ <div class="glass lsec"><div class="lb">${esc(l.task)}</div></div>
+ <div class="actions" style="flex-wrap:wrap"><button class="btn ${learned(id)?'soft':''}" data-learn="${id}">${learned(id)?ic('check',18,2.4)+'已学会':'我学会了'}</button><button class="btn soft" data-copylesson="${id}">存到我的笔记</button></div>
+ ${nx?`<button class="item glass" style="margin-top:14px;border-radius:22px" data-go="lesson:${nx.id}"><div class="m">下一课</div><div class="h">${esc(nx.t)}</div></button>`:''}`}
+function lessonText(l){return l.sec.map(([h,b])=>`【${h}】\n${b.replace(/\*\*/g,'')}`).join('\n\n')+'\n\n【考考你】\n'+l.q.map(([q,a])=>`问：${q}\n答：${a}`).join('\n')+'\n\n【现场练一练】\n'+l.task}
+
 /* ---------- 电工笔记：分类 → 笔记 ---------- */
 let noteQ='';
 const ncat=id=>S.ncats.find(c=>c.id===id);
@@ -541,7 +685,7 @@ function V_notes(){const hits=noteQ?S.notes.filter(n=>(n.title+n.text).includes(
  return`<div class="ptitle"><h1>电工笔记</h1><button class="ibtn glass" data-act="notesPlus" aria-label="新建">${ic('plus',22)}</button></div>
  <label class="srch glass" style="margin-bottom:16px">${ic('search',18)}<input id="noteQ" value="${esc(noteQ)}" placeholder="搜所有笔记" style="flex:1;background:none;border:0;outline:none;height:42px;font-size:16px"></label>
  ${hits?(hits.length?`<div class="glass">${hits.map(noteRow).join('')}</div>`:'<div class="glass empty">没有找到相关笔记。</div>'):
- `<div class="grid2">${S.ncats.map(c=>{const n=S.notes.filter(x=>x.cat===c.id).length;return`<button class="tile" style="aspect-ratio:1" data-go="ncat:${c.id}" data-lp="ncat:${c.id}">${cover(c)}<span class="nm">${esc(c.name)}<small>${n} 条笔记</small></span></button>`}).join('')}
+ `${courseCard()}<div class="grid2">${S.ncats.map(c=>{const n=S.notes.filter(x=>x.cat===c.id).length;return`<button class="tile" style="aspect-ratio:1" data-go="ncat:${c.id}" data-lp="ncat:${c.id}">${cover(c)}<span class="nm">${esc(c.name)}<small>${n} 条笔记</small></span></button>`}).join('')}
  <button class="addtile" style="aspect-ratio:1" data-act="addNcat">${ic('folder',26)}新建分类</button></div>
  <p class="hint">按分类放笔记，比如电动机、接线、控制回路　·　长按分类可以改名、换照片或删除</p>`}`}
 function V_ncat(id){const c=ncat(id);if(!c){back();return''}const l=S.notes.filter(n=>n.cat===id).sort((a,b)=>b.t-a.t);
@@ -573,7 +717,7 @@ function V_me(){const p=S.prefs;
  ${S.sample?`<div class="glass" style="margin-top:12px"><button class="set" data-act="clearSample" style="color:var(--danger)"><span class="grow">清空示例数据，开始录入自己的</span></button></div>`:''}
  ${STORE_OK?'':'<div class="warnline">这个浏览器不允许长期保存数据，刷新后内容会丢失。</div>'}
  <div class="sec"><b>关于</b></div>
- <div class="glass"><button class="set" data-act="privacy"><span class="grow">隐私说明</span></button><div class="set"><span class="grow">版本</span><span class="v">小维快修 WeiFix · 1.3（云同步）</span></div></div>`}
+ <div class="glass"><button class="set" data-act="privacy"><span class="grow">隐私说明</span></button><div class="set"><span class="grow">版本</span><span class="v">小维快修 WeiFix · 1.4（电工入门课）</span></div></div>`}
 
 /* ---------- 云同步：数据放在你自己的 GitHub 私有仓库 ---------- */
 const COLS=['shops','devices','todos','normal','faults','flows','mods','pws','parts','notes','ncats','contacts'];
@@ -590,6 +734,7 @@ function merge(R){const del={...(R.del||{})};for(const [k,v] of Object.entries(S
  const K={};const put=(src)=>Object.entries(src||{}).forEach(([d,o])=>Object.entries(o||{}).forEach(([k,v])=>{K[d]=K[d]||{};const cur=K[d][k];if(!cur||(v.u||0)>(cur.u||0))K[d][k]=v}));put(S.know);put(R.know);
  for(const d in K)for(const k in K[d])if((del['know:'+d+':'+k]||0)>=(K[d][k].u||0))delete K[d][k];S.know=K;
  if(R.prefs&&(R.prefs.avatarU||0)>(S.prefs.avatarU||0)){S.prefs.avatar=R.prefs.avatar||null;S.prefs.avatarU=R.prefs.avatarU}
+ const LN={...(R.learn||{})};for(const [k,v] of Object.entries(S.learn||{}))if(!LN[k]||(v.u||0)>(LN[k].u||0))LN[k]=v;S.learn=LN;
  S.del=del;if(!R.sample)S.sample=0;H0=snapshot()}
 const forSync=()=>({...S,prefs:{avatar:S.prefs.avatar||null,avatarU:S.prefs.avatarU||0}});
 const saveSY=()=>tx('kv','readwrite',s=>s.put(SY,'sync'));
@@ -667,6 +812,7 @@ function openSearch(){const sh=sheet(`<h2>搜索</h2><input class="in" id="sq" p
   g('故障复盘',S.faults.filter(f=>(f.sym+f.check+f.cause+f.prevent).includes(q)).map(f=>`<button class="item" data-sgo="fault:${f.id}"><div class="h">${esc(f.sym)}</div><div class="m">${esc(dev(f.dev)?.name)} · ${esc(f.cause)}</div></button>`))+
   g('电工笔记',S.notes.filter(n=>(n.title+n.text).includes(q)).map(n=>`<button class="item" data-sgo="note:${n.id}"><div class="h">${esc(n.title)}</div></button>`))+
   g('待办',S.todos.filter(t=>t.text.includes(q)).map(t=>`<div class="item"><div class="h">${esc(t.text)}</div><div class="m">${t.done?'已完成':'未完成'}</div></div>`))+
+  g('电工入门课',LESSONS.filter(l=>(l.t+l.sub+l.sec.map(x=>x.join('')).join('')).includes(q)).map(l=>`<button class="item" data-sgo="lesson:${l.id}"><div class="h">${esc(l.t)}</div><div class="m">${esc(l.sub)}</div></button>`))+
   g('联系人',S.contacts.filter(c=>(c.name+c.phone+c.note).includes(q)).map(c=>`<button class="item" data-sgo="me:x"><div class="h">${esc(c.name)}</div><div class="m">${esc(c.type)} · ${esc(c.phone)}</div></button>`))+
   g('密码',S.pws.filter(p=>(p.name+p.type).includes(q)).map(p=>`<button class="item" data-sgo="device:${p.dev}:pw"><div class="h">${esc(p.name||p.type)}</div><div class="m">${esc(dev(p.dev)?.name)}</div></button>`));
   box.innerHTML=r||'<div class="empty">没有找到，换个关键词试试。</div>'};
@@ -674,6 +820,7 @@ function openSearch(){const sh=sheet(`<h2>搜索</h2><input class="in" id="sq" p
  sh.addEventListener('click',e=>{const b=e.target.closest('[data-sgo]');if(!b)return;closeSheet();goTo(b.dataset.sgo)})}
 function goTo(spec){const [k,id,tab]=spec.split(':');
  if(k==='me'){stack=[{v:'me'}];render(true);return}
+ if(k==='lesson'){stack=[{v:'notes'},{v:'course'},{v:'lesson',id}];render(true);return}
  if(k==='device'){stack=[{v:'shops'},{v:'shop',id:dev(id).shop},{v:'device',id,tab:tab||'normal'}]}
  else if(k==='fault'){const f=S.faults.find(x=>x.id===id);if(!f)return;stack=[{v:'shops'},{v:'shop',id:dev(f.dev).shop},{v:'device',id:f.dev,tab:'fault'},{v:'fault',id}]}
  else{const n=S.notes.find(x=>x.id===id);if(!n)return;stack=[{v:'notes'},{v:'ncat',id:n.cat},{v:'note',id}]}
@@ -682,7 +829,7 @@ function goTo(spec){const [k,id,tab]=spec.split(':');
 /* ---------- 渲染 ---------- */
 function render(top){const c=cur();let h='';
  if(c.v==='home')h=V_home();else if(c.v==='shops')h=V_shops();else if(c.v==='shop')h=V_shop(c.id);else if(c.v==='device')h=V_device(c.id,c.tab||'normal');
- else if(c.v==='fault')h=V_fault(c.id);else if(c.v==='flow')h=V_flow(c.id);else if(c.v==='notes')h=V_notes();else if(c.v==='ncat')h=V_ncat(c.id);else if(c.v==='note')h=V_note(c.id);else if(c.v==='me')h=V_me();
+ else if(c.v==='fault')h=V_fault(c.id);else if(c.v==='flow')h=V_flow(c.id);else if(c.v==='notes')h=V_notes();else if(c.v==='ncat')h=V_ncat(c.id);else if(c.v==='course')h=V_course();else if(c.v==='lesson')h=V_lesson(c.id);else if(c.v==='note')h=V_note(c.id);else if(c.v==='me')h=V_me();
  if(!h)return;if(bgKey()!==paintedKey)paintBg();const y=window.scrollY;$('#app').innerHTML=h;tabbar();hydrate($('#app'));
  if(top)window.scrollTo(0,0);else window.scrollTo(0,y);}
 
@@ -725,7 +872,7 @@ function renameFlow(f){form({title:'拆装名称',fields:[{k:'name',label:'名�
 function stepNote(f,i){form({title:'步骤备注',fields:[{k:'note',label:'需要注意的地方',type:'area',ph:'例如：这两颗螺丝长短不一样，长的在上面'}],data:f.steps[i],onSave:o=>{f.steps[i].note=o.note;save();render()},onDelete:f.steps[i].note&&(()=>{f.steps[i].note='';save();render()})})}
 
 /* ---------- 点击 ---------- */
-document.addEventListener('click',async e=>{const t=e.target.closest('[data-act],[data-go],[data-dtab],[data-ncat],[data-nview],[data-fview],[data-sview],[data-snote],[data-fmode],[data-kedit],[data-kview],[data-noteview],[data-pweye],[data-pwcopy],[data-theme],[data-tab],[data-sgo],[data-alq],[data-ccopy]');if(!t||sheetOpen&&!sheetOpen.contains(t)&&!t.closest('.app,.tabbar'))return;
+document.addEventListener('click',async e=>{const t=e.target.closest('[data-act],[data-go],[data-dtab],[data-ncat],[data-nview],[data-fview],[data-sview],[data-snote],[data-fmode],[data-kedit],[data-kview],[data-noteview],[data-pweye],[data-pwcopy],[data-theme],[data-tab],[data-sgo],[data-alq],[data-ccopy],[data-qa],[data-learn],[data-copylesson]');if(!t||sheetOpen&&!sheetOpen.contains(t)&&!t.closest('.app,.tabbar'))return;
  if(t.closest('.sheet')&&!t.dataset.act||t.closest('.sheet')&&t.dataset.sgo)return;const a=t.dataset;const c=cur();
  if(a.tab){stack=[{v:a.tab}];render(true);return}
  if(a.sgo&&!t.closest('.sheet')){goTo(a.sgo);return}
@@ -744,6 +891,11 @@ document.addEventListener('click',async e=>{const t=e.target.closest('[data-act]
  if(a.fmode){flowMode=a.fmode;render(true);return}
  if(a.kedit){const k=(S.know[c.id]=S.know[c.id]||{}),sec=KSECS.find(s=>s[0]===a.kedit);form({title:sec[1],fields:[{k:'text',label:'内容',type:'area',ph:sec[2]},{k:'imgs',label:'照片、截图、图纸',type:'photos'}],data:k[a.kedit]||{},onSave:o=>{k[a.kedit]=o;save();render()}});return}
  if(a.pweye){pwShow.has(a.pweye)?pwShow.delete(a.pweye):pwShow.add(a.pweye);render();const id=a.pweye;setTimeout(()=>{if(pwShow.delete(id)&&cur().tab==='pw')render()},10000);return}
+ if(a.qa){qShow.has(a.qa)?qShow.delete(a.qa):qShow.add(a.qa);render();return}
+ if(a.learn){S.learn=S.learn||{};const on=!learned(a.learn);S.learn[a.learn]={v:on?1:0,u:Date.now()};save();render();if(on)toast('又学会一课');return}
+ if(a.copylesson){const l=LESSONS.find(x=>x.id===a.copylesson);let cat=S.ncats.find(x=>x.name==='电工入门课');if(!cat){cat={id:uid(),name:'电工入门课'};S.ncats.push(cat)}
+  if(S.notes.some(n=>n.cat===cat.id&&n.title===l.t)){toast('已经存过了，在“电工入门课”分类里');return}
+  S.notes.push({id:uid(),cat:cat.id,title:l.t,text:lessonText(l),imgs:[],t:Date.now()});save();toast('已存到“电工入门课”分类，可以自己补充');return}
  if(a.ccopy){copy(S.contacts.find(x=>x.id===a.ccopy).phone,'号码已复制');return}
  if(a.pwcopy){copy(S.pws.find(x=>x.id===a.pwcopy).pw,'密码已复制');return}
  if(a.theme){S.prefs.theme=a.theme;if(S.prefs.bg){imgDel([S.prefs.bg]);S.prefs.bg=null}save();await paintBg();render();return}
